@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#070b16" />
+  <title>Duelli</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <canvas id="cv"></canvas>
+
+  <main id="home" class="screen">
+    <div class="home-head">
+      <div class="logo">DUELLI</div>
+      <div class="sub">15 minigiochi · 2 giocatori · 1 iPad</div>
+      <div class="hint">Metti l'iPad piatto tra voi due, uno per lato</div>
+    </div>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <section id="intro" class="screen"></section>
+  <section id="result" class="screen"></section>
+
+  <button id="quit" class="quit" aria-label="Esci dal gioco">✕</button>
+
+  <script src="engine.js"></script>
+  <script src="g01-airhockey.js"></script>
+  <script src="g02-tank.js"></script>
+  <script src="g03-sumo.js"></script>
+  <script src="g04-snake.js"></script>
+  <script src="g05-pong.js"></script>
+  <script src="g06-breakout.js"></script>
+  <script src="g07-territorio.js"></script>
+  <script src="g08-bombe.js"></script>
+  <script src="g09-astro.js"></script>
+  <script src="g10-corsa.js"></script>
+  <script src="g11-canestro.js"></script>
+  <script src="g12-volley.js"></script>
+  <script src="g13-torre.js"></script>
+  <script src="g14-fune.js"></script>
+  <script src="g15-catapulta.js"></script>
+  <script>DUELLI.boot();</script>
+</body>
+</html>

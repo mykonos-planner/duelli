@@ -1,0 +1,76 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Versione Xcode
+        run: xcodebuild -version
+
+      - name: Installa XcodeGen
+        run: brew install xcodegen
+
+      - name: Genera il progetto Xcode
+        run: xcodegen generate
+
+      - name: Compila l'app senza firma
+        run: |
+          xcodebuild \
+            -project Duelli.xcodeproj \
+            -scheme Duelli \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_ENTITLEMENTS="" \
+            build
+
+      - name: Crea la IPA
+        run: |
+          set -e
+          APP_PATH="build/Build/Products/Release-iphoneos/Duelli.app"
+          test -d "$APP_PATH"
+          mkdir -p out/Payload
+          cp -R "$APP_PATH" out/Payload/
+          cd out
+          zip -qry Duelli.ipa Payload
+          ls -lh Duelli.ipa
+
+      - name: Carica la IPA come artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Duelli-ipa
+          path: out/Duelli.ipa
+          if-no-files-found: error
+
+      - name: Pubblica la Release con la IPA
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: Duelli v1.0 (IPA)
+          body: |
+            IPA non firmata di Duelli: 15 minigiochi per 2 giocatori su iPad.
+
+            Installazione (serve un Apple ID):
+            1. Scarica Duelli.ipa
+            2. Collega l'iPad al computer e apri Sideloadly
+            3. Trascina la IPA, inserisci l'Apple ID e avvia il sideload
+            4. Sull'iPad: Impostazioni > Generali > VPN e gestione dispositivi, autorizza lo sviluppatore
+          files: out/Duelli.ipa
+          draft: false
+          prerelease: false
